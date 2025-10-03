@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrepX College of Computer</title>
+    <link href="./css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF6600;
+            --secondary: #000000;
+            --light: #FFFFFF;
+            --dark: #333333;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--light);
+            background-color: var(--secondary);
+            line-height: 1.6;
+        }
+        
+        .bg-primary {
+            background-color: var(--primary) !important;
+        }
+        
+        .text-primary {
+            color: var(--primary) !important;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: var(--light);
+        }
+        
+        .btn-primary:hover {
+            background-color: #e55a00;
+            border-color: #e55a00;
+        }
+        
+        .btn-outline-primary {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .hero-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            color: var(--light);
+        }
+        
+        .course-card {
+            background-color: var(--dark);
+            border-radius: 10px;
+            transition: transform 0.3s;
+            height: 100%;
+            border: 1px solid #444;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(255, 102, 0, 0.2);
+        }
+        
+        .highlight-box {
+            background-color: var(--dark);
+            border-radius: 10px;
+            padding: 30px;
+            height: 100%;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .review-card {
+            background-color: var(--dark);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid #444;
+        }
+        
+        .success-story {
+            background-color: var(--dark);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .contact-form {
+            background-color: var(--dark);
+            border-radius: 10px;
+            padding: 30px;
+        }
+        
+        .form-control {
+            background-color: #222;
+            border: 1px solid #444;
+            color: var(--light);
+        }
+        
+        .form-control:focus {
+            background-color: #222;
+            border-color: var(--primary);
+            color: var(--light);
+            box-shadow: 0 0 0 0.25rem rgba(255, 102, 0, 0.25);
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            color: var(--light);
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--light);
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .footer {
+            background-color: #111;
+            padding: 40px 0;
+        }
+        
+        .nav-link {
+            color: var(--light);
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--primary) !important;
+        }
+        
+        .navbar-toggler {
+            border-color: var(--primary);
+        }
+        
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 102, 0, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -15px;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+        }
+        
+        .enroll-btn {
+            background-color: var(--primary);
+            color: var(--light);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .enroll-btn:hover {
+            background-color: #e55a00;
+            transform: scale(1.05);
+        }
+		.hover-card {
+			transition: transform 0.3s ease, box-shadow 0.3s ease;
+			background-color: #ffffff;
+			border-radius: 10px;
+		}
+		.hover-card:hover {
+			transform: translateY(-8px);
+			box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+		}
+		.card-title {
+			color: #333333;
+		}
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-laptop-code me-2"></i>GrepX College of Computer
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="#about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="#why">Why GrepX</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="#courses">Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="#training">Training</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="#reviews">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="#success">Success Stories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section id="home" class="hero-banner">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Shape Your Future in Technology</h1>
+                    <p class="lead mb-4">At GrepX College of Computer, we provide cutting-edge education in computer science and information technology to prepare you for the digital world.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#courses" class="btn btn-primary btn-lg">Explore Courses</a>
+                        <a href="#contact" class="btn btn-outline-primary btn-lg">Contact Us</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="./img/Banner7.jpeg" alt="Students learning" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="section-title">About Us</h2>
+                    <p class="mb-4">Founded in 2025, GrepX College of Computer has been at the forefront of computer education, providing industry-relevant programs that equip students with the skills needed in today's competitive tech landscape.</p>
+                    <p class="mb-4">Our mission is to empower individuals with practical knowledge and hands-on experience in various domains of computer science and information technology.</p>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Industry Expert Faculty</li>
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Modern Infrastructure</li>
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Placement Assistance</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Hands-on Training</li>
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Flexible Schedules</li>
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Affordable Fees</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="./img/Banner9.jpeg" alt="College campus" class="img-fluid rounded shadow w-100 h-100 object-fit-cover"">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why GrepX College -->
+    <section id="why" class="section-padding bg-dark">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Why Choose GrepX College</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="highlight-box text-center">
+                        <i class="fas fa-chalkboard-teacher fa-3x text-primary mb-3"></i>
+                        <h4>Expert Faculty</h4>
+                        <p>Learn from industry professionals with years of experience in their respective fields.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="highlight-box text-center">
+                        <i class="fas fa-laptop-code fa-3x text-primary mb-3"></i>
+                        <h4>Modern Labs</h4>
+                        <p>Access to state-of-the-art computer labs with the latest software and hardware.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="highlight-box text-center">
+                        <i class="fas fa-briefcase fa-3x text-primary mb-3"></i>
+                        <h4>Placement Support</h4>
+                        <p>Dedicated placement cell that helps students secure positions in top companies.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="highlight-box text-center">
+                        <i class="fas fa-certificate fa-3x text-primary mb-3"></i>
+                        <h4>Industry Certifications</h4>
+                        <p>Opportunity to earn recognized certifications along with your degree.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="highlight-box text-center">
+                        <i class="fas fa-handshake fa-3x text-primary mb-3"></i>
+                        <h4>Industry Partnerships</h4>
+                        <p>Strong ties with tech companies for internships and collaborative projects.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="highlight-box text-center">
+                        <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                        <h4>Vibrant Community</h4>
+                        <p>Join a diverse community of learners and tech enthusiasts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses -->
+    <section id="courses" class="section-padding">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Our Courses</h2>
+            <div class="row">
+				<div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card p-4">
+                        <div class="text-center mb-4">
+                            <i class="fa fa-desktop fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="text-center mb-3">OS-CIT</h4>
+                        <p class="text-center mb-4">Create interactive games using popular game engines.</p>
+                        <ul class="mb-4">
+                            <li>Unity Engine</li>
+                            <li>3D Modeling</li>
+                            <li>Game Physics</li>
+                            <li>VR/AR Development</li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary fw-bold">3 Months</span>
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScykYwlsOI2qDdtdbcKlU9jIDo_VhEtE6uAjQqR3P_PodER2w/viewform?usp=dialog" target="_blank" class="btn btn-primary enroll-btn">Enroll Now</a>
+
+                        </div>
+                    </div>
+                </div>
+				<div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card p-4">
+                        <div class="text-center mb-4">
+                            <i class="fa fa-desktop fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="text-center mb-3">OS-CIT A</h4>
+                        <p class="text-center mb-4">Create interactive games using popular game engines.</p>
+                        <ul class="mb-4">
+                            <li>Unity Engine</li>
+                            <li>3D Modeling</li>
+                            <li>Game Physics</li>
+                            <li>VR/AR Development</li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary fw-bold">3 Months</span>
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScykYwlsOI2qDdtdbcKlU9jIDo_VhEtE6uAjQqR3P_PodER2w/viewform?usp=dialog" target="_blank" class="btn btn-primary enroll-btn">Enroll Now</a>
+
+                        </div>
+                    </div>
+                </div>
+				<div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card p-4">
+                        <div class="text-center mb-4">
+                            <i class="fa fa-desktop fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="text-center mb-3">OS-CIT A+</h4>
+                        <p class="text-center mb-4">Create interactive games using popular game engines.</p>
+                        <ul class="mb-4">
+                            <li>Unity Engine</li>
+                            <li>3D Modeling</li>
+                            <li>Game Physics</li>
+                            <li>VR/AR Development</li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary fw-bold">3 Months</span>
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScykYwlsOI2qDdtdbcKlU9jIDo_VhEtE6uAjQqR3P_PodER2w/viewform?usp=dialog" target="_blank" class="btn btn-primary enroll-btn">Enroll Now</a>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card p-4">
+                        <div class="text-center mb-4">
+                            <i class="fab fa-java fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="text-center mb-3">Java</h4>
+                        <p class="text-center mb-4">Learn front-end and back-end technologies to become a complete web developer.</p>
+                        <ul class="mb-4">
+                            <li>HTML, CSS, JavaScript</li>
+                            <li>React.js & Node.js</li>
+                            <li>Database Management</li>
+                            <li>API Development</li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary fw-bold">3 Months</span>
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScykYwlsOI2qDdtdbcKlU9jIDo_VhEtE6uAjQqR3P_PodER2w/viewform?usp=dialog" target="_blank" class="btn btn-primary enroll-btn">Enroll Now</a>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card p-4">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-code fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="text-center mb-3">C</h4>
+                        <p class="text-center mb-4">Create applications for iOS and Android platforms using modern frameworks.</p>
+                        <ul class="mb-4">
+                            <li>React Native</li>
+                            <li>Flutter</li>
+                            <li>UI/UX Design</li>
+                            <li>App Deployment</li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary fw-bold">2 Months</span>
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScykYwlsOI2qDdtdbcKlU9jIDo_VhEtE6uAjQqR3P_PodER2w/viewform?usp=dialog" target="_blank" class="btn btn-primary enroll-btn">Enroll Now</a>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card p-4">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-code fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="text-center mb-3">C++</h4>
+                        <p class="text-center mb-4">Master data analysis, visualization, and machine learning techniques.</p>
+                        <ul class="mb-4">
+                            <li>Python Programming</li>
+                            <li>Statistical Analysis</li>
+                            <li>Machine Learning</li>
+                            <li>Data Visualization</li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary fw-bold">2 Months</span>
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScykYwlsOI2qDdtdbcKlU9jIDo_VhEtE6uAjQqR3P_PodER2w/viewform?usp=dialog" target="_blank" class="btn btn-primary enroll-btn">Enroll Now</a>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card p-4">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-database fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="text-center mb-3">Oracle</h4>
+                        <p class="text-center mb-4">Learn to protect systems and networks from digital attacks.</p>
+                        <ul class="mb-4">
+                            <li>Network Security</li>
+                            <li>Ethical Hacking</li>
+                            <li>Cryptography</li>
+                            <li>Security Auditing</li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary fw-bold">7 Months</span>
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScykYwlsOI2qDdtdbcKlU9jIDo_VhEtE6uAjQqR3P_PodER2w/viewform?usp=dialog" target="_blank" class="btn btn-primary enroll-btn">Enroll Now</a>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card p-4">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-cloud fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="text-center mb-3">AWS</h4>
+                        <p class="text-center mb-4">Master cloud platforms and infrastructure management.</p>
+                        <ul class="mb-4">
+                            <li>AWS Services</li>
+                            <li>Azure Fundamentals</li>
+                            <li>Cloud Architecture</li>
+                            <li>DevOps Practices</li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary fw-bold">6 Months</span>
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScykYwlsOI2qDdtdbcKlU9jIDo_VhEtE6uAjQqR3P_PodER2w/viewform?usp=dialog" target="_blank" class="btn btn-primary enroll-btn">Enroll Now</a>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card p-4">
+                        <div class="text-center mb-4">
+                            <i class="fab fa-css3-alt fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="text-center mb-3">CSS</h4>
+                        <p class="text-center mb-4">Create interactive games using popular game engines.</p>
+                        <ul class="mb-4">
+                            <li>Unity Engine</li>
+                            <li>3D Modeling</li>
+                            <li>Game Physics</li>
+                            <li>VR/AR Development</li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary fw-bold">9 Months</span>
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScykYwlsOI2qDdtdbcKlU9jIDo_VhEtE6uAjQqR3P_PodER2w/viewform?usp=dialog" target="_blank" class="btn btn-primary enroll-btn">Enroll Now</a>
+
+                        </div>
+                    </div>
+                </div>
+				<div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card p-4">
+                        <div class="text-center mb-4">
+                            <i class="fab fa-html5 fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="text-center mb-3">HTML</h4>
+                        <p class="text-center mb-4">Create interactive games using popular game engines.</p>
+                        <ul class="mb-4">
+                            <li>Unity Engine</li>
+                            <li>3D Modeling</li>
+                            <li>Game Physics</li>
+                            <li>VR/AR Development</li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary fw-bold">2 Months</span>
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScykYwlsOI2qDdtdbcKlU9jIDo_VhEtE6uAjQqR3P_PodER2w/viewform?usp=dialog" target="_blank" class="btn btn-primary enroll-btn">Enroll Now</a>
+
+                        </div>
+                    </div>
+                </div>
+				<div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card p-4">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-code fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="text-center mb-3">Java Script</h4>
+                        <p class="text-center mb-4">Create interactive games using popular game engines.</p>
+                        <ul class="mb-4">
+                            <li>Unity Engine</li>
+                            <li>3D Modeling</li>
+                            <li>Game Physics</li>
+                            <li>VR/AR Development</li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary fw-bold">2 Months</span>
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScykYwlsOI2qDdtdbcKlU9jIDo_VhEtE6uAjQqR3P_PodER2w/viewform?usp=dialog" target="_blank" class="btn btn-primary enroll-btn">Enroll Now</a>
+
+                        </div>
+                    </div>
+                </div>
+				<div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card p-4">
+                        <div class="text-center mb-4">
+                            <i class="fab fa-python fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="text-center mb-3">Python</h4>
+                        <p class="text-center mb-4">Learn Python programming from basics to advanced with real-world applications.</p>
+                        <ul class="mb-4">
+                            <li>Unity Engine</li>
+                            <li>3D Modeling</li>
+                            <li>Game Physics</li>
+                            <li>VR/AR Development</li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary fw-bold">3 Months</span>
+							<a href="https://docs.google.com/forms/d/e/1FAIpQLScykYwlsOI2qDdtdbcKlU9jIDo_VhEtE6uAjQqR3P_PodER2w/viewform?usp=dialog" target="_blank" class="btn btn-primary enroll-btn">Enroll Now</a>
+
+                        </div>
+                    </div>
+                </div>
+				
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Highlights -->
+    <section id="training" class="section-padding bg-dark">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Training Highlights</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="highlight-box">
+                        <h4 class="mb-3">Hands-on Learning</h4>
+                        <p>Our curriculum emphasizes practical application with real-world projects that simulate industry scenarios. Students work on live projects to gain valuable experience.</p>
+                        <div class="mt-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-laptop-code text-primary me-3 fa-lg"></i>
+                                <span>Modern Development Environments</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-project-diagram text-primary me-3 fa-lg"></i>
+                                <span>Industry-Standard Projects</span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-tasks text-primary me-3 fa-lg"></i>
+                                <span>Agile Methodology Implementation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="highlight-box">
+                        <h4 class="mb-3">Industry Connect</h4>
+                        <p>We maintain strong relationships with tech companies to ensure our training remains relevant and our students have access to internship and job opportunities.</p>
+                        <div class="mt-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-briefcase text-primary me-3 fa-lg"></i>
+                                <span>Guest Lectures from Industry Experts</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-building text-primary me-3 fa-lg"></i>
+                                <span>Company Visits and Tech Tours</span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-handshake text-primary me-3 fa-lg"></i>
+                                <span>Networking Events with Recruiters</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+	
+
+    <!-- Google Reviews -->
+    <section id="reviews" class="section-padding">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">What Our Students Say</h2>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="review-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="" alt="Student" class="rounded-circle me-3" width="60" onerror="this.style.display='none';">
+								 
+							</img>
+                            <div>
+                                <h5 class="mb-0">Armaan Rath</h5>
+                                <div class="text-warning">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p>"I have been attending computer tuition under my sir from GrepX Solutions, and the experience has been extremely valuable for me😊."</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="review-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="" alt="Student" class="rounded-circle me-3" width="60" onerror="this.style.display='none';">
+                            <div>
+                                <h5 class="mb-0">A Krishna Reddy</h5>
+                                <div class="text-warning">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p>"It is the best institute for positive reactions"</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="review-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="" alt="Student" class="rounded-circle me-3" width="60" onerror="this.style.display='none';">
+                            <div>
+                                <h5 class="mb-0">Bhisma Narayan Rout</h5>
+                                <div class="text-warning">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p>"I had a wonderful experience with GrepX Solutions "</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+
+                <a href="https://share.google/EC3cl2ZUu5pWXxUDz" target="_blank"  class="btn btn-primary">
+                    <i class="fab fa-google me-2"></i>View All Google Reviews
+                </a>
+                <a href="https://search.google.com/local/writereview?placeid=ChIJ0bJHSwBbPToRyfyEsnk9d4k" target="_blank" class="btn btn-outline-primary ms-2">
+                    <i class="fas fa-share-alt me-2"></i>Share Your Experience
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section id="success" class="section-padding bg-dark">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Success Stories</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="success-story">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="./img/jobpic/3.jpg" alt="Alumni" class="rounded-circle me-3" width="80">
+                            <div>
+                                <h4 class="mb-0">Prasanna Maharana</h4>
+                                <p class="text-primary mb-0">Software Engineer at Yes Bank</p>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <span class="badge bg-primary">Placement: 2022</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="success-story">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="./img/jobpic/1.jpg" alt="Alumni" class="rounded-circle me-3" width="80">
+                            <div>
+                                <h4 class="mb-0">Yaswnata Panigrahi</h4>
+                                <p class="text-primary mb-0">Data Analyst at FSS</p>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <span class="badge bg-primary">Placement: 2023</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="success-story">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="./img/jobpic/2.jpg" alt="Alumni" class="rounded-circle me-3" width="80">
+                            <div>
+                                <h4 class="mb-0">Shiva Shanka</h4>
+                                <p class="text-primary mb-0">Production Support Engineer at SBI</p>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <span class="badge bg-primary">Placement: 2024</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="success-story">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="./img/jobpic/4.jpg" alt="Alumni" class="rounded-circle me-3" width="80">
+                            <div>
+                                <h4 class="mb-0">Khagapati Maharana</h4>
+                                <p class="text-primary mb-0">Intern at Liberty General Insurance</p>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <span class="badge bg-primary">Placement: 2025</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+	<!-- Our Faculties & Mentors -->
+	<section id="mentors" class="py-5" style="background-color: #FFF3E0;">
+		<div class="container">
+			<h2 class="section-title text-center mb-5" style="color: #333333;">Our Faculties & Mentors</h2>
+			<div class="row g-4">
+
+				<!-- Mentor Card Example -->
+				<div class="col-md-6 col-lg-4">
+					<div class="card h-100 shadow-sm border-0 hover-card">
+						<div class="card-body text-center">
+							<img src="./img/jobpic/5.jpg" alt="Mentor" class="rounded-circle mb-3" width="100" height="100">
+							<h5 class="card-title mb-1">Pratish Ranjan</h5>
+							<p class="card-text small text-muted justify">Ranjan is a highly experienced Senior Consultant with 15 years of expertise in data governance, data architecture, SQL, Python, data analytics, and data engineering. Having worked with top multinational companies like Infosys and IMS Health, Bismaya has provided solutions to global clients, including a major client in Costa Rica,USA.  </p>
+							<span class="badge bg-primary"><em>Experience: 5+ years</em></span>
+							<div class="mt-3">
+								<a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+								<a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+								<a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+								<a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-6 col-lg-4">
+					<div class="card h-100 shadow-sm border-0 hover-card">
+						<div class="card-body text-center">
+							<img src="./img/jobpic/6.jpg" alt="Mentor" class="rounded-circle mb-3" width="100" height="100">
+							<h5 class="card-title mb-1">S Maharana</h5>
+							<p class="card-text small text-muted">Ranjan is a highly experienced Senior Consultant with 15 years of expertise in data governance, data architecture, SQL, Python, data analytics, and data engineering. Having worked with top multinational companies like Infosys and IMS Health, Bismaya has provided solutions to global clients, including a major client in Costa Rica,USA.</p>
+							<span class="badge bg-primary"><em>Experience: 15+ years</em></span>
+							<div class="mt-3">
+								<a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+								<a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+								<a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+								<a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-6 col-lg-4">
+					<div class="card h-100 shadow-sm border-0 hover-card">
+						<div class="card-body text-center">
+							<img src="./img/jobpic/7.jpg" alt="Mentor" class="rounded-circle mb-3" width="100" height="100">
+							<h5 class="card-title mb-1">Sameer Panigrahi</h5>
+							<p class="card-text small text-muted">Ranjan is a highly experienced Senior Consultant with 15 years of expertise in data governance, data architecture, SQL, Python, data analytics, and data engineering. Having worked with top multinational companies like Infosys and IMS Health, Bismaya has provided solutions to global clients, including a major client in Costa Rica,USA.</p>
+							<span class="badge bg-primary"><em>Experience: 12+ years</em></span>
+							<div class="mt-3">
+								<a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+								<a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+								<a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+								<a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+							</div>
+						</div>
+						
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</section>
+
+
+    <!-- Contact Us -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Contact Us</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-form">
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone">
+                            </div>
+                            <div class="mb-3">
+                                <label for="course" class="form-label">Course Interested In</label>
+                                <select class="form-select" id="course">
+                                    <option selected>Select a course</option>
+                                    <option value="c">C </option>
+                                    <option value="c++">C++</option>
+                                    <option value="java">JAJA</option>
+									<option value="python">Python</option>
+                                    <option value="oracle">ORACLE</option>
+                                    <option value="aws">AWS</option>
+                                    <option value="github">GitHub</option>
+									<option value="oscit">OS-CIT</option>
+									<option value="oscita">OS-CIT A</option>
+									<option value="oscita+">OS-CIT A+</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="5"></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">Submit Inquiry</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-md-4 text-center mb-4">
+                    <i class="fas fa-map-marker-alt fa-2x text-primary mb-3"></i>
+                    <h4>Address</h4>
+                    <p>Sundar Nagar(Canal Sahi)<br>Brahmapur, Odisha 760001</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <i class="fas fa-phone fa-2x text-primary mb-3"></i>
+                    <h4>Phone</h4>
+                    <p>+91 833 9091929</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <i class="fas fa-envelope fa-2x text-primary mb-3"></i>
+                    <h4>Email</h4>
+                    <p>GrepXsolutions@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4 class="mb-4">
+                        <i class="fas fa-laptop-code me-2"></i>GrepX College of Computer
+                    </h4>
+                    <p>Empowering the next generation of technology professionals through quality education and practical training.</p>
+                    <div class="mt-4">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5 class="mb-4">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#home" class="text-light text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="#about" class="text-light text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="#courses" class="text-light text-decoration-none">Courses</a></li>
+                        <li class="mb-2"><a href="#contact" class="text-light text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="mb-4">Popular Courses</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">OS-CIT</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">C</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">C++</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">JAVA</a></li>
+						<li class="mb-2"><a href="#" class="text-light text-decoration-none">PYTHON</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">ORACLE</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">HTML</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">CSS</a></li>
+						<li class="mb-2"><a href="#" class="text-light text-decoration-none">JAVASCRIPT</a></li>
+						<li class="mb-2"><a href="#" class="text-light text-decoration-none">GITHUB</a></li>
+						<li class="mb-2"><a href="#" class="text-light text-decoration-none">AWS</a></li>
+                    </ul>
+                </div>
+				<div class="col-lg-3">
+					<h5 class="mb-4">Find Us</h5>
+					<p>Visit our campus for more information or a campus tour.</p>
+					<div class="mb-3">
+						<i class="fas fa-map-marker-alt text-primary me-2"></i>
+						<span>Sundar Nagar(Canal Sahi), Bijipur, Brahmapur +91 833 9091929</span>
+					</div>
+					<div class="mt-3">
+						<a href="https://maps.app.goo.gl/bJNUtWDBdf6bo2iy7" 
+						   target="_blank" 
+						   class="btn btn-primary btn-sm w-100 mb-2">
+							<i class="fas fa-directions me-2"></i>Get Directions
+						</a>
+					</div>
+					<div class="map-container mt-3">
+						<iframe 
+							src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3765.54407612683!2d84.7887236758101!3d19.302183244831838!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a3d5b004b47b2d1%3A0x89773d79b284fcc9!2sGrepX%20SolutionS!5e0!3m2!1sen!2sin!4v1759431516718!5m2!1sen!2sin" 
+							width="100%" 
+							height="200" 
+							style="border:0;" 
+							allowfullscreen="" 
+							loading="lazy" 
+							referrerpolicy="no-referrer-when-downgrade">
+						</iframe>
+					</div>
+				</div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; June 27, 2025 GrepX College of Computer. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light text-decoration-none me-3">Privacy Policy</a>
+                    <a href="#" class="text-light text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
